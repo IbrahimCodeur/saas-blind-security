@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
       - uses: snyk/actions/setup@9adf32b1121593767fc3c057af55b55db032dc04 # v1.0.0
         if: env.SNYK_TOKEN != ''
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.SNYK_TOKEN != '' && hashFiles('**/package.json') != ''
         with:
           node-version: "lts/*"
@@ -56,13 +56,13 @@ jobs:
           exit 0
       - name: Upload Snyk Open Source SARIF
         if: always() && env.SNYK_TOKEN != '' && hashFiles('sbs-out/raw/snyk-test.sarif') != ''
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: sbs-out/raw/snyk-test.sarif
           category: snyk-open-source
       - name: Upload Snyk Code SARIF
         if: always() && env.SNYK_TOKEN != '' && hashFiles('sbs-out/raw/snyk-code.sarif') != ''
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: sbs-out/raw/snyk-code.sarif
           category: snyk-code
